@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="{{ site.LanguageCode }}">
+<head>{{ partial "head.html" . }}</head>
+<body>
+<header class="site">
+  <a href="{{ "" | relURL }}" class="name">{{ site.Title }}</a>
+  <nav><a href="{{ "about/" | relURL }}">About</a> <a href="{{ "index.xml" | relURL }}">RSS</a></nav>
+</header>
+<main>{{ block "main" . }}{{ end }}</main>
+<footer class="site">
+  <a href="{{ site.Params.github }}">GitHub</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}
+</footer>
+</body>
+</html>
