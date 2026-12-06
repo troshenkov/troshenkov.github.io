@@ -1,95 +1,81 @@
 ---
-title: "Before the ads go live: hardening a small-business lead site on Cloudflare Free"
+title: "What I checked on a lead form before the ads went live"
 date: 2026-12-05
 draft: false
-description: "A remodeling company was about to pay for every click. What I checked and fixed on the lead form before launch — with the test results, and $0 in new tooling."
+description: "A remodeling company was about to pay for Google and Meta clicks. What I checked on their quote form first, what was broken, and how I tested it."
 ---
 
-A Bay Area remodeling company was about to start Google and Meta ads. Every click would land on one page with one quote form. The form is the business: if it breaks, gets flooded, or loses the ad tags on the way in, the ad budget keeps burning and nobody notices.
+A remodeling company in the Bay Area was getting ready to run Google and Meta ads. All the ad traffic goes to one page with a quote form. If the form stops working, the ads keep spending money and nobody sees the problem until the leads stop coming.
 
-The site is a Next.js app on a small server, published through a Cloudflare Tunnel — no open ports on the box. Everything below runs on Cloudflare's free plan plus free tiers of monitoring. Here is what I checked before launch, and what each check actually showed.
+The site is a Next.js app. It runs on a small Linux server and goes out through a Cloudflare Tunnel, so the server has no open ports. Everything below is on the Cloudflare free plan and free monitoring.
 
-## 1. Make the form expensive to abuse
+## Bots and spam
 
-A public form with a paid ad behind it attracts bots. Four layers, cheapest first:
+The form already had a hidden honeypot field, Cloudflare Turnstile, and a limit in the app of 5 submissions per minute per IP. The app takes the visitor IP from the header Cloudflare adds. Without that, every visitor would look like the tunnel.
 
-- **Honeypot field** — a hidden input real people never fill.
-- **Cloudflare Turnstile** — a captcha that is invisible to most visitors.
-- **App-level limit** — 5 submissions per minute per visitor IP, keyed on the real client IP Cloudflare passes along, not the tunnel's.
-- **Edge rate limit** (Cloudflare WAF) — any `POST` to `/api/*`: more than 10 requests in 10 seconds from one IP is blocked for 10 seconds. Bots stop before they reach the server.
+I wanted one more limit at Cloudflare, so bots are stopped before they reach the server. The rule: POST requests to `/api/*`, more than 10 in 10 seconds from one IP, block for 10 seconds. On the free plan you can't choose a longer window.
 
-The free plan fixes the window and block time at 10 seconds, which is enough here.
-
-**Test, not trust.** The rule I first created in the dashboard was not actually in the zone. I recreated it through the API and fired 30 `POST`s in a row:
+I made the rule in the dashboard first. Later I checked the zone through the API, and the rule was not there. So I created it again through the API and tested it with 30 POST requests in a row:
 
 | Requests | Result |
 |---|---|
-| 1–12 | `204` — passed to the app |
-| 13–30 | `429` — blocked at Cloudflare (`error code: 1015`) |
-| after 10 s | `204` again |
+| 1 to 12 | `204`, passed to the app |
+| 13 to 30 | `429`, blocked by Cloudflare (`error code: 1015`) |
+| 10 seconds later | `204` again |
 
-Normal page views (`GET`) were not affected.
+The block started at request 13, a little after the limit of 10. Normal page views (GET) were not affected.
 
-## 2. Don't lose the click on the way in
+## Redirects that keep the ad parameters
 
-Ads append tracking parameters (`?utm_source=…`, `gclid`, `fbclid`). If a redirect drops them, the visit can no longer be tied back to the ad that paid for it. Two things were wrong:
+Ad clicks come with parameters like `utm_source`, `gclid` and `fbclid`. If a redirect loses them, you can't tell which ad brought the lead.
 
-- `http://` served the page and the form **unencrypted**. Turned on *Always Use HTTPS*.
-- `www.` had no redirect rule. Added a single 301 rule to the bare domain.
+I found two problems. The `http://` version of the site opened the page and the form without encryption, so I turned on Always Use HTTPS. And `www` had no redirect at all, so I added a 301 from `www` to the main domain.
 
-Checked that both keep the path and the query string:
+Then I checked that the path and the query string survive both redirects:
 
 ```text
-http://…/?utm_source=t            → 301 https://…/?utm_source=t
-www…/privacy?utm_source=fb        → 301 https://<domain>/privacy?utm_source=fb
+http://<domain>/?utm_source=t           301  https://<domain>/?utm_source=t
+www.<domain>/privacy?utm_source=fb      301  https://<domain>/privacy?utm_source=fb
 ```
 
-## 3. Make sure the email lands — and nobody else can send it
+## Email
 
-Each lead triggers an email to the team and an auto-reply to the customer. The sending domain has SPF, DKIM and DMARC. DMARC started at `p=none`, which only observes — but it had **no report address**, so there was nothing to observe. I added `rua=` reporting; after a week of clean reports it will move to `p=quarantine`.
+Every lead sends an email to the team and an auto-reply to the customer. SPF, DKIM and DMARC were already set up. But DMARC was in `p=none` with no report address. In `p=none` DMARC only watches, and without a report address nobody gets to see what it watched. I added a `rua` address. The reports go to a mailbox on another domain, and that only works when the other domain publishes a small DNS record that allows it. That record is still on the list, so the reports haven't started yet. When they come in clean for a week, I'll switch to `p=quarantine`.
 
-I also turned on DNSSEC for the domain.
+I also turned on DNSSEC in Cloudflare. It starts to work only when the domain registry publishes the DS record, and when I wrote this that was still pending. You can check it with `dig +short DS <domain>`. Empty output means it isn't active yet.
 
-## 4. Monitor the thing that makes money
+## Monitoring the form, not only the homepage
 
-"Homepage is up" says little. The form can fail while the page loads fine: an expired API key, a revoked captcha secret, a CRM that's down.
+An uptime check on the homepage won't notice a broken form. The page can load fine while the CRM key is expired or the captcha secret has changed.
 
-So the app has a health endpoint for the **lead path itself**. It checks every dependency a submission needs — the CRM ingest key, the email provider, the captcha secret, and a local spool directory — and returns one word a monitor can look for. An external monitor polls it every 3 minutes, alongside a plain uptime check and a heartbeat from the server.
+The app has a health endpoint just for the lead path. It checks the CRM ingest key, the email provider, the Turnstile secret and a local spool folder, and returns a keyword. A monitor checks it every 3 minutes. There is also a normal uptime check and a heartbeat from the server.
 
-Behind it, a lead is never silently dropped:
+If the CRM is down, the lead goes to the team by email. If email is down too, the lead is saved to a file on disk, the visitor sees an error, and the heartbeat stays red until someone clears the file. A lead can't disappear without somebody getting an alert.
 
-1. Normal path: the lead goes into the CRM.
-2. CRM fails → the lead goes to the team by email.
-3. Both fail → the lead is written to a file on disk, the visitor gets an error, and the heartbeat goes red until the file is cleared.
+## Content Security Policy
 
-## 5. Lock down the browser side
+The site sends a Content Security Policy in enforce mode. Scripts can load only from a list of hosts: analytics, the ad pixels, Turnstile, and the Yelp and Google Maps widgets. Before I turned it on, I opened the production site in a browser with every tag running and checked that nothing was blocked. Violations are reported back to the site, so a broken tag shows up in the logs.
 
-A strict Content Security Policy is **enforced**, not just report-only: the page may load scripts only from an allowlist (analytics, ad pixels, captcha). I checked the allowlist in a real browser with every tag firing before switching it on. Violations are reported to an endpoint on the site, so a broken tag shows up in the logs instead of being guessed at.
+## Speed
 
-## 6. Speed check
+Lighthouse, mobile, on production, three runs. Performance 90, 94 and 94. Accessibility 100, Best Practices 100. LCP was 2.8 s on simulated slow 4G. The largest element is the photo at the top of the page. The real server response is about 175 ms.
 
-Lighthouse, mobile, production, three runs:
+## Cost
 
-| Performance | Accessibility | Best Practices | LCP (simulated slow 4G) |
-|---|---|---|---|
-| 90 / 94 / 94 | 100 | 100 | 2.8 s |
+Nothing new to pay for. The Cloudflare free plan, the free tier of a monitoring service, and a server that was already there. The free plans have limits (a fixed 10 second window for the rate limit, alerts only by email), and for a site with one form that is fine.
 
-The largest element is the hero photo. Real server response is about 175 ms.
+## Checklist
 
-## What it cost
+If you are about to run ads to a form, this is what I would check:
 
-No new paid tools: Cloudflare Free, a free monitoring tier, and an existing small server. The constraints of the free tiers — a fixed 10-second rate-limit window, email-only alerts — were acceptable for a single-form site.
+- honeypot, captcha and a rate limit in the app
+- a rate limit at the edge, and a test that shows it really blocks
+- http to https and www to the main domain, both keeping the path and query string
+- SPF, DKIM and DMARC with a report address that really receives reports
+- DNSSEC, with the DS record visible at the registry
+- a health check for the form itself, not only the homepage
+- what happens to a lead when the CRM is down, and when email is down too
+- CSP in enforce mode, checked in a browser with all tags running
+- Lighthouse on mobile, on production
 
-## The checklist
-
-- [ ] Honeypot + captcha + app-level rate limit on the form
-- [ ] Edge rate limit on `POST /api/*` — **and a burst test proving it blocks**
-- [ ] HTTP → HTTPS and `www` → apex, both keeping path and query string
-- [ ] SPF, DKIM, DMARC with a report address; tighten DMARC after clean reports
-- [ ] DNSSEC on
-- [ ] Health check for the lead path, not just the homepage
-- [ ] A fallback when the CRM is down, and one more when email is down too
-- [ ] Enforced CSP, verified in a browser with all tags firing
-- [ ] Lighthouse on mobile, on production
-
-The common thread: every setting was confirmed from the outside after it was made. One of them — the rate limit — looked saved and wasn't.
+If you want me to look at yours, message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
