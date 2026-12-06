@@ -11,7 +11,7 @@ disableKinds = ["taxonomy", "term"]
   linkedin = "https://linkedin.com/in/troshenkov-d"
   # Cloudflare Web Analytics beacon token (public, it ends up in the page HTML anyway).
   # Empty = no analytics script. Loaded only in production builds.
-  cfAnalyticsToken = ""
+  cfAnalyticsToken = "fad1fc23891c4661af714bf71665472e"
 
 [markup.goldmark.renderer]
   unsafe = false
