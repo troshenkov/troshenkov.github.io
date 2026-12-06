@@ -14,7 +14,7 @@ disableKinds = ["taxonomy", "term"]
   unsafe = false
 
 [markup.highlight]
-  noClasses = true
+  noClasses = false
   style = "github"
 
 [outputs]

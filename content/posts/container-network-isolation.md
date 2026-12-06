@@ -32,7 +32,7 @@ I added a second network on the CRM side with only one member, the backend:
 services:
   gcframe-backend:
     networks:
-      - gcframe-net       # the CRM's own network: database, Redis, frontend
+      - gcframe-net       # the CRM network, with the database, Redis and frontend
       - gcframe-ingest    # the only network outside stacks may join
 
 networks:
