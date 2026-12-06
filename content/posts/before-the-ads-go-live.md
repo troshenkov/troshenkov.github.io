@@ -2,6 +2,7 @@
 title: "What I checked on a lead form before the ads went live"
 date: 2026-12-05
 draft: false
+lastmod: 2026-12-06
 description: "A remodeling company was about to pay for Google and Meta clicks. What I checked on their quote form first, what was broken, and how I tested it."
 ---
 
@@ -42,7 +43,7 @@ www.<domain>/privacy?utm_source=fb      301  https://<domain>/privacy?utm_source
 
 Every lead sends an email to the team and an auto-reply to the customer. SPF, DKIM and DMARC were already set up. But DMARC was in `p=none` with no report address. In `p=none` DMARC only watches, and without a report address nobody gets to see what it watched. I added a `rua` address. The reports go to a mailbox on another domain, and that only works when the other domain publishes a small DNS record that allows it. That record is still on the list, so the reports haven't started yet. When they come in clean for a week, I'll switch to `p=quarantine`.
 
-I also turned on DNSSEC in Cloudflare. It starts to work only when the domain registry publishes the DS record, and when I wrote this that was still pending. You can check it with `dig +short DS <domain>`. Empty output means it isn't active yet.
+I also turned on DNSSEC in Cloudflare. It starts to work only when the domain registry publishes the DS record. Cloudflare is also the registrar here, so that should happen by itself within a day. It didn't. Two days later the registry still had no DS record and the dashboard still said pending. I turned DNSSEC off and on again, and the record showed up at the registry about 40 minutes later. You can check yours with `dig +short DS <domain>`. Empty output means DNSSEC isn't active, whatever the dashboard says.
 
 ## Monitoring the form, not only the homepage
 
