@@ -5,10 +5,10 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Notes from taking small-business sites and infrastructure to production. Real cases, verified numbers."
+  description = "Notes from my work on websites and servers for small businesses."
   author = "Dmitry Troshenkov"
   github = "https://github.com/troshenkov"
-  linkedin = ""
+  linkedin = "https://linkedin.com/in/troshenkov-d"
 
 [markup.goldmark.renderer]
   unsafe = false

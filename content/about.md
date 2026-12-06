@@ -2,10 +2,10 @@
 title: "About"
 ---
 
-I'm Dmitry Troshenkov, an engineer in the Bay Area.
+I'm Dmitry Troshenkov. I live in the Bay Area and have worked as an engineer for a long time, mostly on infrastructure and backend.
 
-I take websites and infrastructure for small businesses to production: secure, monitored and measured. This blog is where I write down how — real projects, with the numbers I verified, and the parts that didn't work the first time.
+Right now I mostly work on websites and servers for small businesses.
 
-Clients are anonymized unless they agreed to be named.
+Here I write down what I did on real projects and what the numbers were. I don't name clients unless they say it's OK.
 
-Contact: [GitHub](https://github.com/troshenkov).
+[LinkedIn](https://linkedin.com/in/troshenkov-d) · [GitHub](https://github.com/troshenkov)
