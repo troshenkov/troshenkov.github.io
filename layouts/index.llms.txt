@@ -1,0 +1,14 @@
+# {{ site.Title }}
+
+> {{ site.Params.description }}
+
+{{ with site.GetPage "about.md" }}{{ trim (.RawContent | replaceRE `(?s)\n\[LinkedIn\].*` "") "\n " }}{{ end }}
+
+## Posts
+{{ range (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}{{ end }}
+
+## Elsewhere
+
+- LinkedIn: {{ site.Params.linkedin }}
+- GitHub: {{ site.Params.github }}

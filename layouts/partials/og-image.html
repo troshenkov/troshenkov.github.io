@@ -1,0 +1,16 @@
+{{/* Returns a 1200x630 PNG resource with the page title, or the site name and description on the home page. */}}
+{{ $base := resources.Get "images/og-base.png" }}
+{{ $bold := resources.Get "fonts/NotoSans-Bold.ttf" }}
+{{ $regular := resources.Get "fonts/NotoSans-Regular.ttf" }}
+{{ $heading := cond .IsHome site.Title .Title }}
+{{ $sub := cond .IsHome site.Params.description (printf "%s, %s" site.Params.author (site.BaseURL | replaceRE "^https?://|/$" "")) }}
+{{ $size := cond (gt (len $heading) 60) 56 64 }}
+{{ $filters := slice
+  (images.Text $heading (dict "font" $bold "size" $size "color" "#e6e6e6" "x" 80 "y" 150 "linespacing" 14))
+  (images.Text $sub (dict "font" $regular "size" 30 "color" "#9a9a9a" "x" 80 "y" 520))
+}}
+{{ $img := $base | images.Filter $filters }}
+{{ $slug := urlize .Title }}{{ with .File }}{{ $slug = .ContentBaseName }}{{ end }}
+{{ $name := printf "og/%s.png" (cond .IsHome "home" $slug) }}
+{{ $out := resources.Copy $name $img }}
+{{ return $out }}

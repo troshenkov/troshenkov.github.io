@@ -2,7 +2,7 @@
 title: "A website container that could reach the CRM database"
 date: 2026-12-05
 draft: false
-description: "A public website and a CRM ran side by side in Docker. The website only needed one API, but it could reach the CRM's database and Redis. How I cut it down to that one API and tested it from inside."
+description: "Two Docker Compose stacks on one server. How I cut a public website off from the CRM database and Redis, and tested it from inside."
 ---
 
 I run two things on one small server: a marketing website for a client, and a CRM I'm building for contractors. Each is its own Docker Compose project. The website has one job that touches the CRM. When someone fills in the quote form, it sends the lead to the CRM API.
