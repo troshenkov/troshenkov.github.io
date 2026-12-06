@@ -13,3 +13,4 @@
 {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">{{ end }}
 <link rel="stylesheet" href="{{ "css/style.css" | relURL }}">
 <link rel="stylesheet" href="{{ "css/syntax.css" | relURL }}">
+{{ if and hugo.IsProduction site.Params.cfAnalyticsToken }}<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{ dict "token" site.Params.cfAnalyticsToken | jsonify }}'></script>{{ end }}

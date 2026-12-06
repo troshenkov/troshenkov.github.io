@@ -1,4 +1,4 @@
-baseURL = "https://troshenkov.github.io/"
+baseURL = "https://troshenkov.dev/"
 languageCode = "en-us"
 title = "Dmitry Troshenkov"
 enableRobotsTXT = true
@@ -9,6 +9,9 @@ disableKinds = ["taxonomy", "term"]
   author = "Dmitry Troshenkov"
   github = "https://github.com/troshenkov"
   linkedin = "https://linkedin.com/in/troshenkov-d"
+  # Cloudflare Web Analytics beacon token (public, it ends up in the page HTML anyway).
+  # Empty = no analytics script. Loaded only in production builds.
+  cfAnalyticsToken = "fad1fc23891c4661af714bf71665472e"
 
 [markup.goldmark.renderer]
   unsafe = false
