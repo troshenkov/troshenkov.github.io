@@ -1,7 +1,7 @@
 ---
 title: "Before the ads go live: hardening a small-business lead site on Cloudflare Free"
 date: 2026-12-05
-draft: true
+draft: false
 description: "A remodeling company was about to pay for every click. What I checked and fixed on the lead form before launch — with the test results, and $0 in new tooling."
 ---
 
