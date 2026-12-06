@@ -23,7 +23,7 @@ I made the rule in the dashboard first. Later I checked the zone through the API
 | 13 to 30 | `429`, blocked by Cloudflare (`error code: 1015`) |
 | 10 seconds later | `204` again |
 
-Normal page views (GET) were not affected.
+The block started at request 13, a little after the limit of 10. Normal page views (GET) were not affected.
 
 ## Redirects that keep the ad parameters
 
@@ -40,9 +40,9 @@ www.<domain>/privacy?utm_source=fb      301  https://<domain>/privacy?utm_source
 
 ## Email
 
-Every lead sends an email to the team and an auto-reply to the customer. SPF, DKIM and DMARC were already set up. But DMARC was in `p=none` with no report address. In `p=none` DMARC only watches, and without a report address nobody gets to see what it watched. I added a `rua` address. After a week of clean reports I'll switch it to `p=quarantine`.
+Every lead sends an email to the team and an auto-reply to the customer. SPF, DKIM and DMARC were already set up. But DMARC was in `p=none` with no report address. In `p=none` DMARC only watches, and without a report address nobody gets to see what it watched. I added a `rua` address. The reports go to a mailbox on another domain, and that only works when the other domain publishes a small DNS record that allows it. That record is still on the list, so the reports haven't started yet. When they come in clean for a week, I'll switch to `p=quarantine`.
 
-I also turned on DNSSEC.
+I also turned on DNSSEC in Cloudflare. It starts to work only when the domain registry publishes the DS record, and when I wrote this that was still pending. You can check it with `dig +short DS <domain>`. Empty output means it isn't active yet.
 
 ## Monitoring the form, not only the homepage
 
@@ -54,7 +54,7 @@ If the CRM is down, the lead goes to the team by email. If email is down too, th
 
 ## Content Security Policy
 
-The site sends a strict CSP in enforce mode. Scripts can load only from a short list: analytics, the ad pixels and Turnstile. Before I turned it on, I opened the production site in a browser with every tag running and checked that nothing was blocked. Violations are reported back to the site, so a broken tag shows up in the logs.
+The site sends a Content Security Policy in enforce mode. Scripts can load only from a list of hosts: analytics, the ad pixels, Turnstile, and the Yelp and Google Maps widgets. Before I turned it on, I opened the production site in a browser with every tag running and checked that nothing was blocked. Violations are reported back to the site, so a broken tag shows up in the logs.
 
 ## Speed
 
@@ -71,9 +71,11 @@ If you are about to run ads to a form, this is what I would check:
 - honeypot, captcha and a rate limit in the app
 - a rate limit at the edge, and a test that shows it really blocks
 - http to https and www to the main domain, both keeping the path and query string
-- SPF, DKIM and DMARC with a report address
-- DNSSEC
+- SPF, DKIM and DMARC with a report address that really receives reports
+- DNSSEC, with the DS record visible at the registry
 - a health check for the form itself, not only the homepage
 - what happens to a lead when the CRM is down, and when email is down too
 - CSP in enforce mode, checked in a browser with all tags running
 - Lighthouse on mobile, on production
+
+If you want me to look at yours, message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
