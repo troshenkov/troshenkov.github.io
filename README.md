@@ -2,9 +2,11 @@
 
 Personal blog of Dmitry Troshenkov. Hugo, no theme, no JavaScript.
 
+Needs Hugo 0.171.2 or newer (`site.Language.Locale` and the `locale` config key don't exist before 0.158). CI pins the version in `pages.yml` (`HUGO_VERSION`).
+
 ```bash
 hugo server -D   # preview with drafts at http://localhost:1313/
 hugo --minify    # build to public/
 ```
 
-Deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`.
+Deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`. Pull requests run the same build (warnings fail it) without deploying.
