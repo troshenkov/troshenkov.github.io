@@ -1,7 +1,7 @@
 ---
 title: "docker compose exec ate the rest of my deploy script"
 date: 2026-12-08
-draft: true
+draft: false
 description: "A deploy script piped to ssh bash -s stopped after docker compose exec -T, which read the rest of the script from stdin. Fix: </dev/null."
 ---
 
