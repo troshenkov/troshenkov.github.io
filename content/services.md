@@ -13,6 +13,8 @@ I check and fix websites and servers for small businesses that don't have their 
 
 The rate is $120 per hour. I give you the hours before I start and don't go over them without asking.
 
+After a check, I can keep watching it for you with [monthly care](#monthly-care).
+
 ## Lead form check before ads go live
 
 Ads keep spending money when the form behind them is broken. Usually nobody notices until the phone gets quiet.
@@ -50,6 +52,19 @@ If your domain has no SPF, DKIM and DMARC, anyone can send a fake invoice that l
 
 I fix the records with you, or write down exactly what your IT or hosting provider needs to change.
 
+## Monthly care
+
+A check shows the state on one day. Things break later, usually at night or on a weekend. With monthly care I watch your site and server, and when something goes wrong, I find out first, not your customers.
+
+- Monitoring of the site and of the form itself, with alerts coming to me
+- A heartbeat from the server, so a dead server is noticed too, not only a slow one
+- Security updates every month, and disk cleanup that runs on its own
+- A restore test from the backup every month, not only "the backup ran"
+- Domain and certificate expiry dates, so nothing runs out by surprise
+- A short monthly report with what happened and what I did
+
+From $800 a month, with 4 hours of work included. Extra hours are $120. It starts after one of the checks above, so I know the system before I'm responsible for it. Month to month, no long contract.
+
 ## How it works
 
 1. You write a few lines about the site or server and what worries you.
@@ -59,7 +74,7 @@ I fix the records with you, or write down exactly what your IT or hosting provid
 
 ## What you get
 
-A short report in plain English. What I checked, what I found with the evidence (command output, test results, screenshots), what I fixed, and what is still a risk, most important first. If more work is needed, I quote it in writing at a fixed price. You're free to take the report to whoever you already work with.
+A short report in plain English. What I checked, what I found with the evidence (command output, test results, screenshots), what I fixed, and what is still a risk, most important first. If more work is needed, I quote it in writing at a fixed price, or we move on to monthly care. You're free to take the report to whoever you already work with.
 
 ## What I don't do
 
