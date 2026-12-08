@@ -1,6 +1,6 @@
 ---
 title: "Services"
-description: "Fixed-scope checks for small business websites and servers. Lead form before ads, server health, email and DNS. $120 per hour, written report."
+description: "Fixed-scope checks for small business websites and servers. Lead form before ads, server health, email spoofing and spam. $120 per hour, written report."
 ---
 
 I check and fix websites and servers for small businesses that don't have their own IT person. You tell me what worries you. I check it, fix what can be fixed on the spot, and leave you a written report. Remote anywhere, or on-site in the Bay Area.
@@ -9,7 +9,7 @@ I check and fix websites and servers for small businesses that don't have their 
 |---|---|---|---|
 | [Lead form before ads](#lead-form-check-before-ads-go-live) | you're about to pay for clicks that land on a form | 3 to 5 hours | $360 to $600 |
 | [Server health](#server-health-check) | a server runs your site or office, and nobody watches it | 2 to 3 hours | $240 to $360 |
-| [Email and DNS](#email-and-dns-on-your-domain) | quotes and invoices go out from your own domain | 1 to 2 hours | $120 to $240 |
+| [Email spoofing and spam](#can-someone-send-email-as-your-company) | quotes and invoices go out from your own domain | 1 to 2 hours | $120 to $240 |
 
 The rate is $120 per hour. I give you the hours before I start and don't go over them without asking.
 
@@ -40,7 +40,7 @@ A server that runs for years without attention usually fails on something small,
 
 [An example of the kind of thing I find](/posts/container-network-isolation/)
 
-## Email and DNS on your domain
+## Can someone send email as your company?
 
 If your domain has no SPF, DKIM and DMARC, anyone can send a fake invoice that looks like it came from you. If they're set up wrong, your own quotes may go to spam.
 
