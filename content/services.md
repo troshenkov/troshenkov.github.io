@@ -53,7 +53,7 @@ I fix the records with you, or write down exactly what your IT or hosting provid
 ## How it works
 
 1. You write a few lines about the site or server and what worries you.
-2. We have a free 15-minute call. I tell you which check fits and how many hours it takes. If it isn't something I'd do well, I say so.
+2. I reply by email, or we have a short call if you prefer. Nothing is paid at this step. I tell you which check fits and how many hours it takes. If it isn't something I'd do well, I say so.
 3. You give me access. For a check, read-only access is usually enough. I don't change anything without telling you first.
 4. I do the check, fix what we agreed on, and send the report.
 
