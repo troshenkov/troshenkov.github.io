@@ -2,6 +2,7 @@
 title: "A website container that could reach the CRM database"
 date: 2026-12-05
 draft: false
+lastmod: 2026-12-08
 description: "Two Docker Compose stacks on one server. How I cut a public website off from the CRM database and Redis, and tested it from inside."
 ---
 
