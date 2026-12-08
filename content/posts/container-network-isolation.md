@@ -45,13 +45,13 @@ The website leaves the CRM's main network and joins only that one, next to its o
 ```yaml
 # website docker-compose.yml
 services:
-  renovation-contact:
+  website:
     networks:
-      - renovation-net    # its own network, shared with its tunnel
+      - website-net       # its own network, shared with its tunnel
       - gcframe-ingest    # the CRM backend and nothing else
 
 networks:
-  renovation-net:
+  website-net:
   gcframe-ingest:
     external: true
 ```
@@ -72,7 +72,7 @@ The website deploy script rolls back automatically when the new container fails 
 I ran this from inside the website container. It looks up each name, then tries a TCP connection by name and by the old IP address on the CRM network:
 
 ```js
-// docker exec -i renovation-contact node - < check.js
+// docker exec -i website node - < check.js
 const net = require('net'), dns = require('dns').promises;
 const targets = [
   ['gcframe-backend', '172.20.0.2', 4000],
@@ -117,10 +117,6 @@ Only the CRM's own containers can reach Redis now, but that was no reason to lea
 
 - The usual healthcheck `redis-cli ping` still passes when Redis answers "authentication required", because redis-cli exits with 0 on that error. The healthcheck has to look for `PONG`.
 - The backend falls back to in-memory rate limiting when it can't connect to Redis. With a wrong password everything would still look green. After the deploy I checked that the rate-limit keys actually showed up in Redis.
-
-## What is still open
-
-The website can still reach the whole backend API on port 4000, not only the lead route. That part is protected by API keys.
 
 ## Check yours
 
