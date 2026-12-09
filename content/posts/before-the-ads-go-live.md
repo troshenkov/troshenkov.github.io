@@ -14,7 +14,7 @@ The site is a Next.js app. It runs on a small Linux server and goes out through 
 
 The form already had a hidden honeypot field, Cloudflare Turnstile, and a limit in the app of 5 submissions per minute per IP. The app takes the visitor IP from the header Cloudflare adds. Without that, every visitor would look like the tunnel.
 
-I wanted one more limit at Cloudflare, so bots are stopped before they reach the server. The rule: POST requests to `/api/*`, more than 10 in 10 seconds from one IP, block for 10 seconds. On the free plan you can't choose a longer window.
+I wanted one more limit at Cloudflare, so bots are stopped before they reach the server. It blocks an IP for 10 seconds when it sends more than 10 POST requests to `/api/*` within 10 seconds. On the free plan you can't choose a longer window.
 
 I made the rule in the dashboard first. Later I checked the zone through the API, and the rule was not there. So I created it again through the API and tested it with 30 POST requests in a row:
 
@@ -55,7 +55,7 @@ If the CRM is down, the lead goes to the team by email. If email is down too, th
 
 ## Content Security Policy
 
-The site sends a Content Security Policy in enforce mode. Scripts can load only from a list of hosts: analytics, the ad pixels, Turnstile, and the Yelp and Google Maps widgets. Before I turned it on, I opened the production site in a browser with every tag running and checked that nothing was blocked. Violations are reported back to the site, so a broken tag shows up in the logs.
+The site sends a Content Security Policy in enforce mode. Scripts can load only from a list of hosts: analytics, the ad pixels, Turnstile and two embedded widgets. Before I turned it on, I opened the production site in a browser with every tag running and checked that nothing was blocked. Violations are reported back to the site, so a broken tag shows up in the logs.
 
 ## Speed
 
