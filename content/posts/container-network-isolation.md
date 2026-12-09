@@ -2,7 +2,7 @@
 title: "A website container that could reach the CRM database"
 date: 2026-12-05
 draft: false
-lastmod: 2026-12-08
+lastmod: 2026-12-09
 description: "Two Docker Compose stacks on one server. How I cut a public website off from the CRM database and Redis, and tested it from inside."
 ---
 
@@ -128,4 +128,4 @@ If you run more than one Compose project on a server:
 - From inside that container, try the database and cache ports of the other stacks (the script above works for any Node image). If something connects, the network is too wide.
 - Give the shared service its own small network, and join only that.
 
-If you want me to look at how your containers are connected, message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
+If you want me to look at how your containers are connected, that's part of the [server health check](/services/) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
