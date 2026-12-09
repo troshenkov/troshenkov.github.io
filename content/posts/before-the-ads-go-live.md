@@ -2,7 +2,7 @@
 title: "What I checked on a lead form before the ads went live"
 date: 2026-12-05
 draft: false
-lastmod: 2026-12-08
+lastmod: 2026-12-09
 description: "A remodeling company was about to pay for Google and Meta clicks. What I checked on their quote form first, what was broken, and how I tested it."
 ---
 
@@ -79,4 +79,4 @@ If you are about to run ads to a form, this is what I would check:
 - CSP in enforce mode, checked in a browser with all tags running
 - Lighthouse on mobile, on production
 
-If you want me to look at yours, message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
+If you want me to go through this list on your site, it's the [lead form check](/services/) on my services page, fixed scope and a written report. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
