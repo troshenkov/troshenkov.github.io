@@ -5,7 +5,7 @@ draft: true
 description: "A quote form that can't lose a lead quietly. CRM, then team email, then a file on disk, plus a health check and a heartbeat that alert you."
 ---
 
-A quote form on a small business website usually does one thing with a lead: it sends it somewhere and shows "Thank you". If that somewhere is down, the visitor still sees "Thank you", the lead is gone, and nobody finds out until someone asks why the phone is quiet.
+A quote form on a small business website usually sends the lead to one place and shows "Thank you". If that somewhere is down, the visitor still sees "Thank you", the lead is gone, and nobody finds out until someone asks why the phone is quiet.
 
 I built the lead path for a remodeling company's site so that this can't happen without an alert. The site sends leads into a CRM I'm building for contractors. Below is what happens to a lead when the CRM is down, and how the owner finds out.
 
@@ -97,4 +97,4 @@ If the server itself is down, the form doesn't load, so there is nothing to save
 - Does your monitoring check the form itself, or only that the homepage loads?
 - If the form's API key expired tonight, how long until someone noticed?
 
-If you want me to look at yours, see [services](/services/) or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
+If you want me to check what your form does when something is down, it's part of the [lead form check](/services/) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
