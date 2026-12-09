@@ -3,7 +3,7 @@ title: "docker compose exec ate the rest of my deploy script"
 date: 2026-12-08
 draft: false
 lastmod: 2026-12-09
-description: "A deploy script piped to ssh bash -s stopped after docker compose exec -T, which read the rest of the script from stdin. Redirecting its stdin from /dev/null fixed it."
+description: "docker compose exec -T read the rest of an ssh bash -s deploy script from stdin, so the last steps never ran. Redirecting stdin from /dev/null fixed it."
 ---
 
 The deploy job for a CRM I'm building sends a script to the server over ssh and runs it there:
