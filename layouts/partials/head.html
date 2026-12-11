@@ -3,9 +3,10 @@
 {{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
 <title>{{ $title }}</title>
 {{ $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify | truncate 160) }}
+{{ if eq .Kind "404" }}{{ $desc = "There is no page at this address." }}{{ end }}
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
-<link rel="canonical" href="{{ .Permalink }}">
+{{ if eq .Kind "404" }}<meta name="robots" content="noindex">{{ else }}<link rel="canonical" href="{{ .Permalink }}">{{ end }}
 
 {{/* Link preview image: drawn at build time from a plain base card, one per page. */}}
 {{ $img := partial "og-image.html" . }}
