@@ -2,7 +2,7 @@
 title: "A website container that could reach the CRM database"
 date: 2026-12-05
 draft: false
-lastmod: 2026-12-09
+lastmod: 2026-12-11
 description: "Two Docker Compose stacks on one server. How I cut a public website off from the CRM database and Redis, and tested it from inside."
 ---
 
@@ -17,6 +17,8 @@ To make that call work, the website container was added to the CRM's Docker netw
 | CRM frontend | 80 |
 | CRM marketing site | 80 |
 | Tunnel (cloudflared) metrics | 20241 |
+
+{{< diagram "container-networks-before" "Before the change the website sat on the CRM network and could open every port on it." >}}
 
 The website is the most exposed part of the setup. It is public, it takes form input from anyone, and it loads third-party scripts for ads and analytics. If someone ever found a way to run code in it, the CRM database would be one hop away.
 
@@ -58,6 +60,8 @@ networks:
 ```
 
 The ingest URL in the website config (`http://gcframe-backend:4000`) did not change, because the backend has the same name on both networks.
+
+{{< diagram "container-networks-after" "After the change the backend is the only CRM container that shares a network with the website." >}}
 
 ## The order of the rollout matters
 
