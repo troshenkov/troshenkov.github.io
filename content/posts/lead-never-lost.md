@@ -25,6 +25,8 @@ Every lead goes through up to three places, in this order. The visitor only sees
 
 In the last case the visitor gets an error and can try again. That was a deliberate choice. At that point nobody on the team knows about the lead, so a "Thank you" would be a promise nobody can keep.
 
+{{< diagram "lead-three-places" "A lead has three places to land. The visitor sees Thank you only when the CRM or the team's inbox has it." >}}
+
 Shortened, the code looks like this:
 
 ```ts
@@ -89,7 +91,7 @@ It has already caught one real problem. On December 2 the health check reported 
 
 ## What it doesn't cover
 
-If the server itself is down, the form doesn't load, so there is nothing to save. That is the uptime monitor's job, and the heartbeat catches it too. The free monitoring plan alerts only by email, so someone has to read it.
+If the server itself is down, the form doesn't load, so there is nothing to save. That is the uptime monitor's job, and the heartbeat catches it too.
 
 ## Check yours
 
