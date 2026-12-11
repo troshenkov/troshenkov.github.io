@@ -1,17 +1,17 @@
-<svg class="dg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 234" role="img" aria-labelledby="dg-before-t dg-before-d">
+<svg class="dg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 216" role="img" aria-labelledby="dg-before-t dg-before-d">
   <title id="dg-before-t">Before: one shared network</title>
   <desc id="dg-before-d">The public website container is on the CRM network gcframe-net. It needs the CRM backend on port 4000, and it can also open Postgres, Redis, the CRM frontend, the CRM marketing site and the tunnel metrics port.</desc>
-  <rect class="net" fill="none" stroke="currentColor" x="6" y="6" width="388" height="222" rx="8"/>
-  <text class="m" x="16" y="23">gcframe-net</text>
-  <line class="ok" stroke="currentColor" x1="106" y1="54" x2="216" y2="54"/>
-  <line class="bad" stroke="currentColor" x1="106" y1="58" x2="216" y2="84"/> <line class="bad" stroke="currentColor" x1="106" y1="62" x2="216" y2="114"/> <line class="bad" stroke="currentColor" x1="106" y1="66" x2="216" y2="144"/> <line class="bad" stroke="currentColor" x1="106" y1="70" x2="216" y2="174"/> <line class="bad" stroke="currentColor" x1="106" y1="74" x2="216" y2="204"/>
-  <rect class="node pub" fill="none" stroke="currentColor" x="18" y="34" width="88" height="40" rx="4"/><text class="b" x="26" y="51">website</text><text class="m" x="26" y="66">public</text>
-  <rect class="node" fill="none" stroke="currentColor" x="216" y="42" width="170" height="24" rx="4"/><text x="224" y="58">CRM backend</text><text class="m" x="378" y="58" text-anchor="end">:4000</text>
-  <rect class="node" fill="none" stroke="currentColor" x="216" y="72" width="170" height="24" rx="4"/><text x="224" y="88">Postgres</text><text class="m" x="378" y="88" text-anchor="end">:5432</text>
-  <rect class="node" fill="none" stroke="currentColor" x="216" y="102" width="170" height="24" rx="4"/><text x="224" y="118">Redis, no password</text><text class="m" x="378" y="118" text-anchor="end">:6379</text>
-  <rect class="node" fill="none" stroke="currentColor" x="216" y="132" width="170" height="24" rx="4"/><text x="224" y="148">CRM frontend</text><text class="m" x="378" y="148" text-anchor="end">:80</text>
-  <rect class="node" fill="none" stroke="currentColor" x="216" y="162" width="170" height="24" rx="4"/><text x="224" y="178">CRM marketing site</text><text class="m" x="378" y="178" text-anchor="end">:80</text>
-  <rect class="node" fill="none" stroke="currentColor" x="216" y="192" width="170" height="24" rx="4"/><text x="224" y="208">Tunnel metrics</text><text class="m" x="378" y="208" text-anchor="end">:20241</text>
-  <line class="ok" stroke="currentColor" x1="18" y1="192" x2="42" y2="192"/><text x="48" y="196">the one call it needs</text>
-  <line class="bad" stroke="currentColor" x1="18" y1="210" x2="42" y2="210"/><text x="48" y="214">also open to the website</text>
+  <rect class="net" fill="none" stroke="currentColor" x="6" y="4" width="328" height="208" rx="8"/>
+  <text class="m" x="16" y="21">gcframe-net</text>
+  <line class="ok" stroke="currentColor" x1="104" y1="42" x2="150" y2="42"/>
+  <line class="bad" stroke="currentColor" x1="104" y1="47" x2="150" y2="72"/> <line class="bad" stroke="currentColor" x1="104" y1="52" x2="150" y2="102"/> <line class="bad" stroke="currentColor" x1="104" y1="57" x2="150" y2="132"/> <line class="bad" stroke="currentColor" x1="104" y1="62" x2="150" y2="162"/> <line class="bad" stroke="currentColor" x1="104" y1="67" x2="150" y2="192"/>
+  <rect class="node pub" fill="none" stroke="currentColor" x="16" y="30" width="88" height="40" rx="4"/><text class="b" x="24" y="47">website</text><text class="m" x="24" y="62">public</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="30" width="174" height="24" rx="4"/><text x="158" y="46">CRM backend</text><text class="m" x="316" y="46" text-anchor="end">:4000</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="60" width="174" height="24" rx="4"/><text x="158" y="76">Postgres</text><text class="m" x="316" y="76" text-anchor="end">:5432</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="90" width="174" height="24" rx="4"/><text x="158" y="106">Redis, no password</text><text class="m" x="316" y="106" text-anchor="end">:6379</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="120" width="174" height="24" rx="4"/><text x="158" y="136">CRM frontend</text><text class="m" x="316" y="136" text-anchor="end">:80</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="150" width="174" height="24" rx="4"/><text x="158" y="166">CRM marketing site</text><text class="m" x="316" y="166" text-anchor="end">:80</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="180" width="174" height="24" rx="4"/><text x="158" y="196">Tunnel metrics</text><text class="m" x="316" y="196" text-anchor="end">:20241</text>
+  <line class="ok" stroke="currentColor" x1="16" y1="176" x2="34" y2="176"/><text x="40" y="180">the call it needs</text>
+  <line class="bad" stroke="currentColor" x1="16" y1="194" x2="34" y2="194"/><text x="40" y="198">also open</text>
 </svg>

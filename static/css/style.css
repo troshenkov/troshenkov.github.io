@@ -42,7 +42,7 @@ table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: 1rem 
 th, td { border-bottom: 1px solid var(--rule); padding: .4rem .5rem; text-align: left; vertical-align: top; }
 blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
 /* Diagrams: inline SVG from assets/diagrams, see layouts/shortcodes/diagram.html. */
-figure.diagram { margin: 1.5rem auto; max-width: 30rem; }
+figure.diagram { margin: 1.5rem auto; max-width: 24rem; }
 figure.diagram svg { display: block; width: 100%; height: auto; color: var(--fg); }
 figure.diagram figcaption { margin-top: .5rem; color: var(--muted); font-size: .8rem; text-align: center; }
 .dg text { font-family: inherit; font-size: 12px; fill: var(--fg); }
