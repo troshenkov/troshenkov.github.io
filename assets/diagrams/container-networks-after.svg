@@ -1,0 +1,22 @@
+<svg class="dg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 256" role="img" aria-labelledby="dg-after-t dg-after-d">
+  <title id="dg-after-t">After: a network with one job</title>
+  <desc id="dg-after-d">The website is on its own network, website-net, with its tunnel. It shares a second network, gcframe-ingest, with the CRM backend only. Postgres, Redis, the CRM frontend, the CRM marketing site and the tunnel stay on gcframe-net, which the website is no longer on.</desc>
+  <rect class="net" fill="none" stroke="currentColor" x="140" y="4" width="194" height="248" rx="8"/>
+  <text class="m" x="150" y="21">gcframe-net</text>
+  <rect class="net" fill="none" stroke="currentColor" x="6" y="22" width="108" height="146" rx="8"/>
+  <text class="m" x="16" y="158">website-net</text>
+  <rect class="net ing" fill="none" stroke="currentColor" x="11" y="28" width="318" height="64" rx="8"/>
+  <text class="okt" x="18" y="43">gcframe-ingest</text>
+  <line class="ok" stroke="currentColor" x1="104" y1="68" x2="143" y2="68"/><path class="okf" d="M150 68l-9-4.5v9z"/>
+  <rect class="node pub" fill="none" stroke="currentColor" x="16" y="48" width="88" height="40" rx="4"/><text class="b" x="24" y="65">website</text><text class="m" x="24" y="80">public</text>
+  <rect class="node" fill="none" stroke="currentColor" x="16" y="108" width="88" height="24" rx="4"/><text x="24" y="124">its tunnel</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="56" width="174" height="24" rx="4"/><text x="158" y="72">CRM backend</text><text class="m" x="316" y="72" text-anchor="end">:4000</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="100" width="174" height="24" rx="4"/><text x="158" y="116">Postgres</text><text class="m" x="316" y="116" text-anchor="end">:5432</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="130" width="174" height="24" rx="4"/><text x="158" y="146">Redis, no password</text><text class="m" x="316" y="146" text-anchor="end">:6379</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="160" width="174" height="24" rx="4"/><text x="158" y="176">CRM frontend</text><text class="m" x="316" y="176" text-anchor="end">:80</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="190" width="174" height="24" rx="4"/><text x="158" y="206">CRM marketing site</text><text class="m" x="316" y="206" text-anchor="end">:80</text>
+  <rect class="node" fill="none" stroke="currentColor" x="150" y="220" width="174" height="24" rx="4"/><text x="158" y="236">Tunnel metrics</text><text class="m" x="316" y="236" text-anchor="end">:20241</text>
+  <text x="10" y="200">The rest share no</text>
+  <text x="10" y="217">network with the</text>
+  <text x="10" y="234">website.</text>
+</svg>

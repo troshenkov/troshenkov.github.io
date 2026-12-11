@@ -4,4 +4,16 @@
   {{ if eq .Section "posts" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>{{ end }}
   {{ .Content }}
 </article>
+{{ if eq .Section "posts" }}
+<aside class="author">
+  <p><strong>{{ site.Params.author }}</strong>. {{ site.Params.authorLine }}</p>
+  <p><a href="{{ "services/" | relURL }}">Services</a> · <a href="{{ "about/" | relURL }}">About</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}</p>
+</aside>
+{{ if or .NextInSection .PrevInSection }}
+<nav class="more" aria-label="More posts">
+  {{ with .NextInSection }}<a class="newer" href="{{ .RelPermalink }}"><span>Newer</span>{{ .Title }}</a>{{ end }}
+  {{ with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}"><span>Older</span>{{ .Title }}</a>{{ end }}
+</nav>
+{{ end }}
+{{ end }}
 {{ end }}

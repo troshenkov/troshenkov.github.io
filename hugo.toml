@@ -7,6 +7,10 @@ disableKinds = ["taxonomy", "term"]
 [params]
   description = "Notes from my work on websites and servers for small businesses."
   author = "Dmitry Troshenkov"
+  # Home page: the line above the post list.
+  intro = "I'm Dmitry Troshenkov. I build and run websites and servers for small businesses. These are notes from that work, with the commands I ran and what they printed."
+  # Shown under every post, next to the links to Services and About.
+  authorLine = "I build and run websites and servers for small businesses."
   github = "https://github.com/troshenkov"
   linkedin = "https://linkedin.com/in/troshenkov-d"
   # Cloudflare Web Analytics beacon token (public, it ends up in the page HTML anyway).

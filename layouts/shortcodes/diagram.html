@@ -1,0 +1,8 @@
+{{- /* Inlines assets/diagrams/<name>.svg so it uses the page colours (light and dark). Usage: {{< diagram "name" "Caption." >}} */ -}}
+{{- $name := .Get 0 -}}
+{{- $svg := resources.Get (printf "diagrams/%s.svg" $name) -}}
+{{- if not $svg }}{{ errorf "diagram %q not found in assets/diagrams (%s)" $name .Position }}{{ end -}}
+<figure class="diagram">
+{{ $svg.Content | safeHTML }}
+{{- with .Get 1 }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>
