@@ -1,6 +1,6 @@
-:root { --fg:#1a1a1a; --muted:#666; --bg:#fff; --link:#0b57d0; --code:#f4f4f4; --rule:#e5e5e5; --edge:rgba(0,0,0,.16); }
+:root { --fg:#1a1a1a; --muted:#666; --bg:#fff; --link:#0b57d0; --code:#f4f4f4; --rule:#e5e5e5; --edge:rgba(0,0,0,.16); --ok:#1a7a3c; --bad:#c62828; }
 @media (prefers-color-scheme: dark) {
-  :root { --fg:#e6e6e6; --muted:#9a9a9a; --bg:#121212; --link:#8ab4f8; --code:#1e1e1e; --rule:#2a2a2a; --edge:rgba(0,0,0,.6); }
+  :root { --fg:#e6e6e6; --muted:#9a9a9a; --bg:#121212; --link:#8ab4f8; --code:#1e1e1e; --rule:#2a2a2a; --edge:rgba(0,0,0,.6); --ok:#81c995; --bad:#f28b82; }
 }
 * { box-sizing: border-box; }
 html { font-size: 18px; }
@@ -41,3 +41,18 @@ nav.more .older { text-align: right; margin-left: auto; }
 table { border-collapse: collapse; width: 100%; font-size: .85rem; margin: 1rem 0; }
 th, td { border-bottom: 1px solid var(--rule); padding: .4rem .5rem; text-align: left; vertical-align: top; }
 blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--rule); color: var(--muted); }
+/* Diagrams: inline SVG from assets/diagrams, see layouts/shortcodes/diagram.html. */
+figure.diagram { margin: 1.5rem auto; max-width: 30rem; }
+figure.diagram svg { display: block; width: 100%; height: auto; color: var(--fg); }
+figure.diagram figcaption { margin-top: .5rem; color: var(--muted); font-size: .8rem; text-align: center; }
+.dg text { font-family: inherit; font-size: 12px; fill: var(--fg); }
+.dg .m { fill: var(--muted); }
+.dg .b { font-weight: 600; }
+.dg .okt { fill: var(--ok); }
+.dg .node { fill: var(--bg); stroke: var(--fg); stroke-width: 1; }
+.dg .pub { stroke-width: 2; }
+.dg .net { fill: var(--code); stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 3; }
+.dg .ing { fill: none; stroke: var(--ok); stroke-width: 1.5; stroke-dasharray: none; }
+.dg .ok { stroke: var(--ok); stroke-width: 2; }
+.dg .okf { fill: var(--ok); }
+.dg .bad { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 4; }
