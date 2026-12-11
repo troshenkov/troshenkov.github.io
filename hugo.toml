@@ -5,12 +5,12 @@ enableRobotsTXT = true
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  description = "Notes from my work on websites and servers for small businesses."
+  description = "Notes from running servers, email, domains and websites for small businesses."
   author = "Dmitry Troshenkov"
   # Home page: the line above the post list.
-  intro = "I'm Dmitry Troshenkov. I build and run websites and servers for small businesses. These are notes from that work, with the commands I ran and what they printed."
+  intro = "I'm Dmitry Troshenkov. I run the servers, email, domains and websites small businesses depend on, for a monthly fee. These are notes from that work."
   # Shown under every post, next to the links to Services and About.
-  authorLine = "I build and run websites and servers for small businesses."
+  authorLine = "I run the servers, email, domains and websites small businesses depend on."
   github = "https://github.com/troshenkov"
   linkedin = "https://linkedin.com/in/troshenkov-d"
   # Cloudflare Web Analytics beacon token (public, it ends up in the page HTML anyway).
