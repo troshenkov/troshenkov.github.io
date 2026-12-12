@@ -56,3 +56,7 @@ figure.diagram figcaption { margin-top: .5rem; color: var(--muted); font-size: .
 .dg .ok { stroke: var(--ok); stroke-width: 2; }
 .dg .okf { fill: var(--ok); }
 .dg .bad { stroke: var(--bad); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dg .ln { stroke: var(--fg); stroke-width: 1.5; }
+.dg .lnf { fill: var(--fg); }
+.dg .badf { fill: var(--bad); }
+.dg .off { stroke: var(--muted); stroke-dasharray: 3 3; }
