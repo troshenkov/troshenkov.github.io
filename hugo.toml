@@ -2,6 +2,9 @@ baseURL = "https://troshenkov.dev/"
 locale = "en-us"
 title = "Dmitry Troshenkov"
 enableRobotsTXT = true
+# Post dates have no time. Read them as Pacific time, so a post dated the 15th
+# is not shown as the 14th (00:00 UTC) in US feed readers.
+timeZone = "America/Los_Angeles"
 disableKinds = ["taxonomy", "term"]
 
 [params]
