@@ -1,7 +1,7 @@
 ---
 title: "What happens to a lead when the CRM is down"
 date: 2026-12-15
-draft: true
+draft: false
 description: "A quote form that can't lose a lead quietly. CRM, then team email, then a file on disk, plus a health check and a heartbeat that alert you."
 ---
 
