@@ -18,6 +18,8 @@ To make that call work, the website container was added to the CRM's Docker netw
 | CRM marketing site | 80 |
 | Tunnel (cloudflared) metrics | 20241 |
 
+<!--more-->
+
 {{< diagram "container-networks-before" "Before the change the website sat on the CRM network and could open every port on it." >}}
 
 The website is the most exposed part of the setup. It is public, it takes form input from anyone, and it loads third-party scripts for ads and analytics. If someone ever found a way to run code in it, the CRM database would be one hop away.
