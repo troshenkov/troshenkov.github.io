@@ -1,7 +1,7 @@
 ---
 title: "All 28 checks passed, and the fix cut off the VPN it was protecting"
 date: 2026-12-17
-draft: true
+draft: false
 description: "nmcli device modify made NetworkManager re-apply the connection and remove the host route to my WireGuard VPN server. All unit checks stayed green."
 ---
 
