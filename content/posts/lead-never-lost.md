@@ -99,4 +99,4 @@ If the server itself is down, the form doesn't load, so there is nothing to save
 - Does your monitoring check the form itself, or only that the homepage loads?
 - If the form's API key expired tonight, how long until someone noticed?
 
-If you want me to check what your form does when something is down, it's part of the [lead form check](/services/) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
+If you want me to check what your form does when something is down, it's part of the [tech check](/services/#tech-check) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).

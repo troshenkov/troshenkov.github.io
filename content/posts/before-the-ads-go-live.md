@@ -79,4 +79,4 @@ If you are about to run ads to a form, this is what I would check:
 - CSP in enforce mode, checked in a browser with all tags running
 - Lighthouse on mobile, on production
 
-If you want me to go through this list on your site, it's the [lead form check](/services/) on my services page, fixed scope and a written report. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
+If you want me to go through this list on your site, it's part of the [tech check](/services/#tech-check) on my services page, a fixed price and a written report. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
