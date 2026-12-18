@@ -134,4 +134,4 @@ If you run more than one Compose project on a server:
 - From inside that container, try the database and cache ports of the other stacks (the script above works for any Node image). If something connects, the network is too wide.
 - Give the shared service its own small network, and join only that.
 
-If you want me to look at how your containers are connected, that's part of the [server health check](/services/) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
+If you want me to look at how your containers are connected, that's part of the [tech check](/services/#tech-check) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
