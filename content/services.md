@@ -1,6 +1,6 @@
 ---
 title: "Services"
-description: "I run servers, email, domains and websites for small companies with no DevOps person. Monthly plans from $150, or a $480 tech check with a written report. The outside part is free."
+description: "I run servers, email, domains and websites for small companies with no DevOps person. Monthly plans from $150, a $480 tech check, and a free outside check."
 ---
 
 I run the servers, email, domains and websites of small companies that don't have their own DevOps or IT person. You pay monthly. I keep it working, I find out first when something breaks, and once a month you get a short report of what happened and what I did. Remote anywhere, or on-site in the Bay Area.
@@ -47,7 +47,7 @@ You get one person who knows your setup, for less than a part-time hire. Extra h
 
 ## Tech check
 
-Most of what I find is something nobody thought to ask about: an old domain that lets anyone send email as you, an old website address that shows an error page, a backup nobody has ever restored. The tech check finds these before they cost you a client.
+Often, what I find is something nobody thought to ask about: an old domain that lets anyone send email as you, an old website address that shows an error page, a backup nobody has ever restored. The tech check finds these before they cost you a client.
 
 It has two steps.
 
@@ -63,7 +63,7 @@ I look only at what anyone on the internet can see, so I need no access and chan
 
 You get a one-page list, most important first. Each line says what I found, what it can cost you, and what it takes to fix. I do a few of these a week, for companies that write to me.
 
-### Full tech check, $480
+### Full tech check, $480 {#full-tech-check}
 
 About 4 hours, with read-only access. Everything in the outside check, and:
 
@@ -74,7 +74,7 @@ About 4 hours, with read-only access. Everything in the outside check, and:
 - Tools someone built themselves, like a script, a spreadsheet macro or an AI-built form, and what breaks if that person is gone
 - If you run your own server: disk space, backups, pending updates, open ports, monitoring, and for Docker, which containers can reach which
 
-Small things I fix on the spot. Everything else is in the report, each with a fixed price to fix. If your setup is bigger than 4 hours can cover, I tell you before I start. If you go on to Care or Ops, the check counts as done.
+Small things I fix on the spot, with your OK and access for that one change. Everything else is in the report, each with a fixed price to fix. If your setup is bigger than 4 hours can cover, I tell you before I start. If you go on to Care or Ops, the check counts as done.
 
 Examples of what a check finds: [a lead form before the ads went live](/posts/before-the-ads-go-live/), and [containers that could reach a database they shouldn't](/posts/container-network-isolation/).
 
@@ -91,14 +91,14 @@ From $3,000 for a site of up to 15 pages. Larger sites are quoted in writing aft
 
 ## How it works
 
-1. You write a few lines about what you run and what worries you.
+1. You write a few lines about what you run and what worries you, and your domain names.
 2. I do the free outside check and send you the list, by email or on a short call if you prefer. Nothing is paid at this step. I tell you which plan fits, or whether you need anything at all. If it isn't something I'd do well, I say so.
 3. You give me access. For Watch and for the tech check, read-only access is usually enough. I don't change anything without telling you first.
 4. For Watch, I set up the monitoring and send you the first report. For the tech check, I do the check, fix what we agreed on, and send the report.
 
 ## What you get
 
-The tech check ends with a short report in plain English. What I checked, what I found with the evidence (command output, test results, screenshots), what I fixed, and what is still a risk, most important first. If more work is needed, I quote it in writing at a fixed price, or we move on to a monthly plan. You're free to take the report to whoever you already work with.
+The full tech check ends with a short report in plain English. What I checked, what I found with the evidence (command output, test results, screenshots), what I fixed, and what is still a risk, most important first. If more work is needed, I quote it in writing at a fixed price, or we move on to a monthly plan. You're free to take the report to whoever you already work with.
 
 ## What I don't do
 
