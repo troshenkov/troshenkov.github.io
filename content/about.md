@@ -4,6 +4,8 @@ og_title: "About Dmitry Troshenkov"
 description: "Dmitry Troshenkov, infrastructure and backend engineer in the Bay Area. I run servers, email, domains and websites for small companies."
 ---
 
+{{< photo "me.jpg" "Dmitry Troshenkov" >}}
+
 I'm Dmitry Troshenkov, a long-time infrastructure and backend engineer in the Bay Area.
 
 I run the servers, email, domains and websites of small companies that don't have their own DevOps or IT person. Plans and prices are on the [services](/services/) page. If you first want to know where you stand, ask for a [free outside check](/services/#tech-check).

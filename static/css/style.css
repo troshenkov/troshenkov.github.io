@@ -60,3 +60,6 @@ figure.diagram figcaption { margin-top: .5rem; color: var(--muted); font-size: .
 .dg .lnf { fill: var(--fg); }
 .dg .badf { fill: var(--bad); }
 .dg .off { stroke: var(--muted); stroke-dasharray: 3 3; }
+
+/* Portrait on the About page, see layouts/shortcodes/photo.html. */
+img.photo { display: block; width: 160px; height: 160px; border-radius: 50%; margin: 0 0 1.25rem; }
