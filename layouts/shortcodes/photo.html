@@ -1,0 +1,5 @@
+{{- /* Square portrait from assets/images, resized at build time. Usage: {{< photo "me.jpg" "Dmitry Troshenkov" >}} */ -}}
+{{- $src := resources.Get (printf "images/%s" (.Get 0)) -}}
+{{- if not $src }}{{ errorf "photo %q not found in assets/images (%s)" (.Get 0) .Position }}{{ end -}}
+{{- $img := $src.Fill "320x320 q80 webp" -}}
+<img class="photo" src="{{ $img.RelPermalink }}" width="160" height="160" alt="{{ .Get 1 }}">
