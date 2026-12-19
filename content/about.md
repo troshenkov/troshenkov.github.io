@@ -1,11 +1,15 @@
 ---
 title: "About"
+og_title: "About Dmitry Troshenkov"
+description: "Dmitry Troshenkov, infrastructure and backend engineer in the Bay Area. I run servers, email, domains and websites for small companies."
 ---
 
-I'm Dmitry Troshenkov. I live in the Bay Area and have worked as an engineer for a long time, mostly on infrastructure and backend.
+I'm Dmitry Troshenkov, a long-time infrastructure and backend engineer in the Bay Area.
 
-Right now I run the servers, email, domains and websites small businesses depend on. I do it for small companies that don't have their own DevOps or IT person. What I offer and what it costs is on the [services](/services/) page.
+I run the servers, email, domains and websites of small companies that don't have their own DevOps or IT person. Plans and prices are on the [services](/services/) page. If you first want to know where you stand, ask for a [free outside check](/services/#tech-check).
 
-Here I write down what I did on real projects and what the numbers were. I don't name clients unless they say it's OK.
+My main public example is [renovation.contact](https://renovation.contact), the site of a family member's remodeling company. I built and run the lead form, the CRM behind it, the monitoring, the email and the server. Most posts here come from that work.
 
-[LinkedIn](https://linkedin.com/in/troshenkov-d) · [GitHub](https://github.com/troshenkov)
+Here I write down what I did on real projects, what went wrong, and what the numbers were. I don't name clients unless they say it's OK, and I don't publish a problem before it's fixed.
+
+Email [me@troshenkov.dev](mailto:me@troshenkov.dev) · [LinkedIn](https://linkedin.com/in/troshenkov-d) · [GitHub](https://github.com/troshenkov)

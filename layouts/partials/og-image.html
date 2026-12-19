@@ -2,7 +2,7 @@
 {{ $base := resources.Get "images/og-base.png" }}
 {{ $bold := resources.Get "fonts/NotoSans-Bold.ttf" }}
 {{ $regular := resources.Get "fonts/NotoSans-Regular.ttf" }}
-{{ $heading := cond .IsHome site.Title .Title }}
+{{ $heading := cond .IsHome site.Title (.Params.og_title | default .Title) }}
 {{ $sub := cond .IsHome site.Params.description (printf "%s, %s" site.Params.author (site.BaseURL | replaceRE "^https?://|/$" "")) }}
 {{ $size := cond (gt (len $heading) 60) 56 64 }}
 {{ $filters := slice
