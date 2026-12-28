@@ -8,7 +8,7 @@
 </header>
 <main>{{ block "main" . }}{{ end }}</main>
 <footer class="site">
-  <a href="{{ site.Params.github }}">GitHub</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}
+  <a href="{{ site.Params.github }}">GitHub</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }} · <a href="{{ "privacy/" | relURL }}">Privacy</a>
 </footer>
 </body>
 </html>
