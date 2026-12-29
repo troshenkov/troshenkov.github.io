@@ -1,0 +1,19 @@
+<svg class="dg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 236" role="img" aria-labelledby="dg-one-t dg-one-d">
+  <title id="dg-one-t">The website reaches a proxy, not the CRM</title>
+  <desc id="dg-one-d">The website shares the network gcframe-ingest with a small proxy only. The proxy is also on gcframe-net and passes one route, new lead, to the CRM backend. The backend, Postgres and Redis are only on gcframe-net, which the website is not on.</desc>
+  <rect class="net" fill="none" stroke="currentColor" x="160" y="4" width="174" height="228" rx="8"/>
+  <text class="m" x="170" y="21">gcframe-net</text>
+  <rect class="net ing" fill="none" stroke="currentColor" x="6" y="30" width="322" height="66" rx="8"/>
+  <text class="okt" x="14" y="45">gcframe-ingest</text>
+  <line class="ok" stroke="currentColor" x1="104" y1="71" x2="163" y2="71"/><path class="okf" d="M170 71l-9-4.5v9z"/>
+  <rect class="node pub" fill="none" stroke="currentColor" x="14" y="51" width="90" height="40" rx="4"/><text class="b" x="22" y="68">website</text><text class="m" x="22" y="83">public</text>
+  <rect class="node" fill="none" stroke="currentColor" x="170" y="51" width="152" height="40" rx="4"/><text class="b" x="178" y="68">proxy</text><text class="m" x="178" y="83">one route, POST only</text>
+  <line class="ok" stroke="currentColor" x1="246" y1="91" x2="246" y2="121"/><path class="okf" d="M246 128l-4.5-9h9z"/>
+  <text class="okt" x="254" y="114">new lead</text>
+  <rect class="node" fill="none" stroke="currentColor" x="170" y="128" width="152" height="24" rx="4"/><text x="178" y="144">CRM backend</text>
+  <rect class="node" fill="none" stroke="currentColor" x="170" y="162" width="152" height="24" rx="4"/><text x="178" y="178">Postgres</text>
+  <rect class="node" fill="none" stroke="currentColor" x="170" y="196" width="152" height="24" rx="4"/><text x="178" y="212">Redis</text>
+  <text x="10" y="144">Everything else</text>
+  <text x="10" y="161">the website asks</text>
+  <text x="10" y="178">for is refused.</text>
+</svg>
