@@ -1,5 +1,6 @@
 ---
 title: "My backup was set for every night. The newest file was 9 days old"
+seo_title: "How to notice when a cron backup stops running"
 date: 2027-01-19
 draft: true
 description: "A cron backup job stopped for 9 days and nothing told me. How I found it, a systemd timer that catches up on missed runs, and what to check in yours."
