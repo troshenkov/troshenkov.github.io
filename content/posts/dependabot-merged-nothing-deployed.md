@@ -1,5 +1,6 @@
 ---
 title: "Dependabot merged 75 updates. None of them reached production."
+seo_title: "Dependabot auto-merge doesn't trigger the deploy workflow"
 date: 2027-01-05
 draft: true
 description: "Dependabot auto-merge with GITHUB_TOKEN does not trigger the deploy workflow. 75 updates were merged and production still ran code from June."
