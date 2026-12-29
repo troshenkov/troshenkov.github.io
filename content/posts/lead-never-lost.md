@@ -1,7 +1,9 @@
 ---
 title: "What happens to a lead when the CRM is down"
+seo_title: "How to keep website leads when your CRM is down"
 date: 2026-12-15
 draft: false
+lastmod: 2026-12-29
 description: "A quote form that can't lose a lead quietly. CRM, then team email, then a file on disk, plus a health check and a heartbeat that alert you."
 topic: "Lead forms"
 why: "When one of your systems is down, a customer's request should still reach you."
@@ -100,5 +102,7 @@ If the server itself is down, the form doesn't load, so there is nothing to save
 - Turn off whatever your form sends leads to (CRM, email service, Google Sheet) and submit the form. Does the visitor see "Thank you"? Where did the lead go?
 - Does your monitoring check the form itself, or only that the homepage loads?
 - If the form's API key expired tonight, how long until someone noticed?
+
+The other things I checked on this form are in [what I checked before the ads went live](/posts/before-the-ads-go-live/).
 
 If you want me to check what your form does when something is down, it's part of the [tech check](/services/#tech-check) on my services page. Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).
