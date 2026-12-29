@@ -1,7 +1,9 @@
 ---
 title: "All 28 checks passed, and the fix cut off the VPN it was protecting"
+seo_title: "nmcli device modify removed my WireGuard host route"
 date: 2026-12-17
 draft: false
+lastmod: 2026-12-29
 description: "nmcli device modify made NetworkManager re-apply the connection and remove the host route to my WireGuard VPN server. All unit checks stayed green."
 topic: "VPN"
 why: "A safety tool can pass every automatic check and still fail on a real connection."
@@ -128,5 +130,7 @@ This applies if you run WireGuard and NetworkManager on the same machine, with a
 - Ask which way a packet to it goes: `ip route get <that address>`. It should name your normal network card and gateway. If it says `dev wg0`, the tunnel is sending its own packets into itself.
 - Any `nmcli device modify` or `nmcli device reapply` on the card under the tunnel can remove that route. Run the two commands above after it.
 - If your setup has a kill switch, test it with the tunnel really down, by address and by name. Rules that look right are not a test.
+
+Another time everything looked green, [a deploy script had skipped its own health check](/posts/docker-compose-exec-stdin-ssh-script/).
 
 The script, the test and the changelog are public at [github.com/troshenkov/vyprvpn](https://github.com/troshenkov/vyprvpn). Or message me on [LinkedIn](https://linkedin.com/in/troshenkov-d).

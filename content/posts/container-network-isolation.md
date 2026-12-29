@@ -1,14 +1,15 @@
 ---
 title: "A website container that could reach the CRM database"
+seo_title: "How to isolate Docker Compose projects on one server"
 date: 2026-12-05
 draft: false
-lastmod: 2026-12-11
+lastmod: 2026-12-29
 description: "Two Docker Compose stacks on one server. How I cut a public website off from the CRM database and Redis, and tested it from inside."
 topic: "Security"
 why: "If someone breaks into your website, your customer data shouldn't be one step away."
 ---
 
-I run two things on one small server: a marketing website for a client, and a CRM I'm building for contractors. Each is its own Docker Compose project. The website has one job that touches the CRM. When someone fills in the quote form, it sends the lead to the CRM API.
+I run two things on one small server: the website of a family member's remodeling company, and a CRM I'm building for contractors. Each is its own Docker Compose project. The website has one job that touches the CRM. When someone fills in the quote form, it sends the lead to the CRM API.
 
 To make that call work, the website container was added to the CRM's Docker network. It worked. It also meant that from inside the website container I could open a connection to:
 
@@ -118,7 +119,7 @@ gcframe-www:80 dns=ENOTFOUND by-name=- by-ip(172.19.0.7)=timeout
 gcframe-cloudflared:20241 dns=ENOTFOUND by-name=- by-ip(172.19.0.4)=timeout
 ```
 
-Only the backend answers. The other names don't resolve, and their addresses time out. The lead health check still reports the CRM as OK.
+Only the backend answers. The other names don't resolve, and their addresses time out. The [lead health check](/posts/lead-never-lost/) still reports the CRM as OK.
 
 ## Redis got a password too
 

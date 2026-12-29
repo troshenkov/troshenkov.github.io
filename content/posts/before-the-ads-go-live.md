@@ -1,20 +1,21 @@
 ---
 title: "What I checked on a lead form before the ads went live"
+seo_title: "What to check on a lead form before you run ads"
 date: 2026-12-05
 draft: false
-lastmod: 2026-12-09
+lastmod: 2026-12-29
 description: "A remodeling company was about to pay for Google and Meta clicks. What I checked on their quote form first, what was broken, and how I tested it."
 topic: "Lead forms"
 why: "If the quote form on your site breaks, you keep paying for ad clicks and the leads stop coming."
 ---
 
-A remodeling company in the Bay Area was getting ready to run Google and Meta ads. All the ad traffic goes to one page with a quote form. If the form stops working, the ads keep spending money and nobody sees the problem until the leads stop coming.
+A family member's remodeling company in the Bay Area was getting ready to run Google and Meta ads. All the ad traffic goes to one page with a quote form. If the form stops working, the ads keep spending money and nobody sees the problem until the leads stop coming.
 
 The site is a Next.js app. It runs on a small Linux server and goes out through a Cloudflare Tunnel, so the server has no open ports. Everything below is on the Cloudflare free plan and free monitoring.
 
 ## Bots and spam
 
-The form already had a hidden honeypot field, Cloudflare Turnstile, and a limit in the app of 5 submissions per minute per IP. The app takes the visitor IP from the header Cloudflare adds. Without that, every visitor would look like the tunnel.
+The form already had a hidden honeypot field, Cloudflare Turnstile, and a limit in the app on how often one IP can submit. The app takes the visitor IP from the header Cloudflare adds. Without that, every visitor would look like the tunnel.
 
 I wanted one more limit at Cloudflare, so bots are stopped before they reach the server. It blocks an IP for 10 seconds when it sends more than 10 POST requests to `/api/*` within 10 seconds. On the free plan you can't choose a longer window.
 
@@ -53,7 +54,7 @@ An uptime check on the homepage won't notice a broken form. The page can load fi
 
 The app has a health endpoint just for the lead path. It checks the CRM ingest key, the email provider, the Turnstile secret and a local spool folder, and returns a keyword. A monitor checks it every 3 minutes. There is also a normal uptime check and a heartbeat from the server.
 
-If the CRM is down, the lead goes to the team by email. If email is down too, the lead is saved to a file on disk, the visitor sees an error, and the heartbeat stays red until someone clears the file. A lead can't disappear without somebody getting an alert.
+If the CRM is down, the lead goes to the team by email. If email is down too, the lead is saved to a file on disk, the visitor sees an error, and the heartbeat stays red until someone clears the file. A lead can't disappear without somebody getting an alert. The code and the tests are in [what happens to a lead when the CRM is down](/posts/lead-never-lost/).
 
 ## Content Security Policy
 
