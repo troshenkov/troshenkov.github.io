@@ -1,0 +1,9 @@
+{{- /* One post card. Usage: partial "post-card.html" (dict "page" . "level" 3), level = 2 or 3, to fit the headings of the page around it. */ -}}
+{{- $p := .page -}}
+<li class="card">
+  <p class="meta">{{ with $p.Params.topic }}<span class="tag">{{ . }}</span> {{ end }}<span class="when"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date.Format "January 2, 2006" }}</time> · {{ $p.ReadingTime }} min read</span></p>
+  {{ if eq .level 2 }}<h2 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+  {{- else }}<h3 class="card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h3>{{ end }}
+  {{ with $p.Params.why }}<p class="why"><span>Why it matters to your business</span> {{ . }}</p>
+  {{- else }}{{ with $p.Description }}<p class="why">{{ . }}</p>{{ end }}{{ end }}
+</li>

@@ -3,6 +3,8 @@ title: "redis-cli ping exits 0 on NOAUTH, so your healthcheck passes"
 date: 2026-12-08
 draft: true
 description: "redis-cli returns exit code 0 when Redis answers NOAUTH Authentication required. A Docker healthcheck has to look for PONG instead."
+topic: "Servers"
+why: "Monitoring can say a system is healthy while your app can't use it."
 ---
 
 I added a password to Redis in a Docker Compose stack. The healthcheck was the usual one:

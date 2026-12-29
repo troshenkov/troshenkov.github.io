@@ -3,6 +3,8 @@ title: "dig +short prints a timeout to stdout, and your script reads it as an an
 date: 2026-12-08
 draft: true
 description: "When a DNS query times out, dig +short writes the error to stdout with exit code 9. Scripts that read its output take the error text as a record."
+topic: "Domains"
+why: "A check of your domain can report a problem that isn't there."
 ---
 
 A DNS audit script I was fixing reported this for my domain:

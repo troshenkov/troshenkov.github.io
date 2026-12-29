@@ -4,6 +4,8 @@ date: 2026-12-08
 draft: false
 lastmod: 2026-12-09
 description: "docker compose exec -T read the rest of an ssh bash -s deploy script from stdin, so the last steps never ran. Redirecting stdin from /dev/null fixed it."
+topic: "Updates"
+why: "An update to your system can look finished while its last safety check never ran."
 ---
 
 The deploy job for a CRM I'm building sends a script to the server over ssh and runs it there:

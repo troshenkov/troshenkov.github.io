@@ -1,12 +1,33 @@
 {{ define "main" }}
-<p class="intro">{{ site.Params.intro | default site.Params.description }}</p>
-<ul class="posts">
-{{ range where site.RegularPages "Section" "posts" }}
-  <li>
-    <a class="title" href="{{ .RelPermalink }}">{{ .Title }}</a>
-    {{ with .Description }}<p class="desc">{{ . }}</p>{{ end }}
-    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>
-  </li>
+<section class="hero">
+  {{ partial "portrait.html" (dict "class" "hero-photo" "size" 240 "alt" (printf "Portrait of %s" site.Params.author)) }}
+  <div>
+    <h1>{{ site.Params.author }}</h1>
+    <p class="lead">{{ site.Params.intro }}</p>
+    <p class="actions">
+      <a class="button primary" href="{{ "services/" | relURL }}">Services</a>
+      <a class="button" href="{{ "services/#contact" | relURL }}">Contact</a>
+    </p>
+  </div>
+</section>
+
+{{ with site.GetPage "services.md" }}
+<section aria-labelledby="plans">
+  <h2 id="plans">What I can do for you</h2>
+  <ul class="cards plans">
+  {{ $url := .RelPermalink }}
+  {{ range .Params.plans }}
+    <li class="card">
+      <h3 class="card-title"><a href="{{ $url }}#{{ .anchor }}">{{ .name }}</a></h3>
+      <p class="card-lead">{{ .lead }}</p>
+      <p>{{ .text }}</p>
+      <p class="price">{{ .price }}</p>
+    </li>
+  {{ end }}
+  </ul>
+  <p class="after-cards">Not sure what you need? Start with a <a href="{{ $url }}#free-outside-check">free outside check</a>.</p>
+</section>
 {{ end }}
-</ul>
+
+{{ partial "recent-posts.html" . }}
 {{ end }}

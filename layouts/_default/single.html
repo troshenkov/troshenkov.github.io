@@ -1,13 +1,16 @@
 {{ define "main" }}
-<article>
+<article class="prose">
   <h1>{{ .Title }}</h1>
-  {{ if eq .Section "posts" }}<p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</p>{{ end }}
+  {{ if eq .Section "posts" }}<p class="meta">{{ with .Params.topic }}<span class="tag">{{ . }}</span> {{ end }}<span class="when"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time> · {{ .ReadingTime }} min read</span></p>{{ end }}
   {{ .Content }}
 </article>
 {{ if eq .Section "posts" }}
 <aside class="author">
-  <p><strong>{{ site.Params.author }}</strong>. {{ site.Params.authorLine }}</p>
-  <p><a href="{{ "services/" | relURL }}">Services</a> · <a href="{{ "about/" | relURL }}">About</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }}</p>
+  {{ partial "portrait.html" (dict "class" "author-photo" "size" 72 "alt" "") }}
+  <div>
+    <p><strong>{{ site.Params.author }}</strong>. {{ site.Params.authorLine }}</p>
+    <p class="author-links"><a href="{{ "services/" | relURL }}">Services</a> <a href="{{ "about/" | relURL }}">About</a> <a href="{{ "services/#contact" | relURL }}">Contact</a></p>
+  </div>
 </aside>
 {{ if or .NextInSection .PrevInSection }}
 <nav class="more" aria-label="More posts">

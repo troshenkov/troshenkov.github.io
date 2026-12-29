@@ -9,4 +9,11 @@ hugo server -D   # preview with drafts at http://localhost:1313/
 hugo --minify    # build to public/
 ```
 
+Every post has two front matter fields for its card on the home page and in `/posts/`:
+
+- `topic`: one short label, such as "Lead forms"
+- `why`: one plain sentence for a business owner, why the post matters to them. Without it the card shows `description`.
+
+The three service cards on the home page come from `plans` in `content/services.md`.
+
 Deployed to GitHub Pages by `.github/workflows/pages.yml` on push to `main`. Pull requests run the same build (warnings fail it) without deploying.
