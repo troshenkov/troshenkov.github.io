@@ -1,8 +1,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{ $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+{{/* seo_title in the front matter changes only the title in search results and the browser tab, not the heading on the page. */}}
+{{ $title := cond .IsHome (site.Params.homeTitle | default site.Title) (printf "%s | %s" (.Params.seo_title | default .Title) site.Title) }}
 <title>{{ $title }}</title>
-{{ $desc := cond .IsHome site.Params.description (.Description | default .Summary | plainify | truncate 160) }}
+{{ $desc := cond .IsHome (site.Params.intro | default site.Params.description) (.Description | default .Summary | plainify | truncate 160) }}
 {{ if eq .Kind "404" }}{{ $desc = "There is no page at this address." }}{{ end }}
 <meta name="description" content="{{ $desc }}">
 <meta name="author" content="{{ site.Params.author }}">
