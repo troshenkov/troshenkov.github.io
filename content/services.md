@@ -83,7 +83,7 @@ The details are in [what happens to a lead when the CRM is down](/posts/lead-nev
 
 What I look for is the thing nobody thought to ask about: an old domain that lets anyone send email as you, an old website address that shows an error page, a backup nobody has ever restored. The tech check finds these before they cost you a client.
 
-It has two steps.
+The tech check is a small audit of your website, email, domains and backups, in plain English. It has two steps.
 
 ### Free outside check
 
