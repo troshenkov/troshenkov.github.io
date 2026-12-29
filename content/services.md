@@ -102,6 +102,22 @@ Examples of what a check finds: [a lead form before the ads went live](/posts/be
 
 If your site runs on WordPress or another CMS, and the updates, plugins and break-ins have become a job of their own, I can move it to Node.js or another platform that needs less looking after.
 
+### When it makes sense
+
+- Your site changes a few times a year, but its plugins need updates all the time.
+- An update has broken the site, or someone has broken into it.
+- You pay for plugins or repairs you wouldn't need on a simpler site.
+
+### When I'd leave it where it is
+
+- You or your team edit the site every week and like the editor.
+- You run a shop or bookings on it, and they work.
+- The site is up to date and gives you no trouble.
+
+A new site still needs some updates, just fewer parts that can break.
+
+### What the move includes
+
 - The same pages and the same addresses, with redirects for anything that moves, so search results keep working
 - Forms, analytics and ad tags carried over and tested
 - A way for you to edit text without a developer, if you need one
