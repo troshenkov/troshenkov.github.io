@@ -1,5 +1,6 @@
 ---
 title: "The SSH key my CI uses to deploy could do anything on the server. Now it can only deploy merged code"
+seo_title: "Limit an SSH deploy key with a forced command"
 date: 2027-01-12
 draft: true
 description: "A stolen CI deploy key was as good as root on my Docker host. An SSH forced command in authorized_keys now limits it to commits merged to main."
