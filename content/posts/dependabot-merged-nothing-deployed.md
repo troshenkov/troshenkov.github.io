@@ -3,6 +3,8 @@ title: "Dependabot merged 75 updates. None of them reached production."
 date: 2027-01-05
 draft: true
 description: "Dependabot auto-merge with GITHUB_TOKEN does not trigger the deploy workflow. 75 updates were merged and production still ran code from June."
+topic: "Updates"
+why: "Security updates can look finished while your customers still use the old version."
 ---
 
 For five months a CRM I'm building for contractors looked well maintained. Production was running code from June the whole time.
