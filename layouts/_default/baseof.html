@@ -7,7 +7,7 @@
   <a href="{{ "" | relURL }}" class="name">{{ site.Title }}</a>
   <nav aria-label="Main">
     {{- $here := .RelPermalink }}
-    {{- range slice (dict "name" "Services" "path" "services/") (dict "name" "Posts" "path" "posts/") (dict "name" "About" "path" "about/") }}
+    {{- range slice (dict "name" "Services" "path" "services/") (dict "name" "Posts" "path" "posts/") (dict "name" "About" "path" "about/") (dict "name" "Contact" "path" "services/#contact") }}
     {{- $url := .path | relURL }}
     <a href="{{ $url }}"{{ if eq $url $here }} aria-current="page"{{ end }}>{{ .name }}</a>
     {{- end }}
