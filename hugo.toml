@@ -10,7 +10,9 @@ disableKinds = ["taxonomy", "term"]
 [params]
   description = "Notes from running servers, email, domains and websites for small businesses."
   author = "Dmitry Troshenkov"
-  # Home page: the sentence under the name.
+  # Home page: the title in search results and the browser tab.
+  homeTitle = "Dmitry Troshenkov, IT and DevOps for small businesses"
+  # Home page: the sentence under the name, also its description in search results.
   intro = "I run the servers, email, domains and websites small businesses depend on, for a monthly fee."
   # Shown under every post, next to the links to Services and About.
   authorLine = "I run the servers, email, domains and websites small businesses depend on."
