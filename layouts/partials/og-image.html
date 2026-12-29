@@ -1,15 +1,26 @@
-{{/* Returns a 1200x630 PNG resource with the page title, or the site name and description on the home page. */}}
+{{/* Returns a 1200x630 PNG for link previews: text on the left, the portrait on the right.
+     Title: og_title or title. Line under it: og_text, else why (posts), else the description on list pages.
+     The text is drawn on an 800 px wide part first, so it wraps before the photo. */}}
 {{ $base := resources.Get "images/og-base.png" }}
+{{/* The mask rounds the corners, like the photo on the site. PNG keeps them transparent. */}}
+{{ $photo := (resources.Get "images/me.jpg").Fill "300x300 png Center" | images.Filter (images.Mask (resources.Get "images/og-photo-mask.png")) }}
 {{ $bold := resources.Get "fonts/NotoSans-Bold.ttf" }}
 {{ $regular := resources.Get "fonts/NotoSans-Regular.ttf" }}
 {{ $heading := cond .IsHome site.Title (.Params.og_title | default .Title) }}
-{{ $sub := cond .IsHome site.Params.description (printf "%s, %s" site.Params.author (site.BaseURL | replaceRE "^https?://|/$" "")) }}
-{{ $size := cond (gt (len $heading) 60) 56 64 }}
+{{ $text := .Params.og_text | default .Params.why }}
+{{ if .IsHome }}{{ $text = site.Params.intro }}{{ else if and (not $text) .IsSection }}{{ $text = .Description }}{{ end }}
+{{ $sign := site.BaseURL | replaceRE "^https?://|/$" "" }}
+{{ if not .IsHome }}{{ $sign = printf "%s, %s" site.Params.author $sign }}{{ end }}
+{{ $len := strings.RuneCount $heading }}
+{{ $size := cond (gt $len 75) 42 (cond (gt $len 45) 50 58) }}
 {{ $filters := slice
-  (images.Text $heading (dict "font" $bold "size" $size "color" "#e6e6e6" "x" 80 "y" 150 "linespacing" 14))
-  (images.Text $sub (dict "font" $regular "size" 30 "color" "#9a9a9a" "x" 80 "y" 520))
+  (images.Text $heading (dict "font" $bold "size" $size "color" "#1c2327" "x" 72 "y" 122 "linespacing" 10))
+  (images.Text $sign (dict "font" $bold "size" 26 "color" "#0f5c7a" "x" 72 "y" 552))
 }}
-{{ $img := $base | images.Filter $filters }}
+{{ with .Params.topic }}{{ $filters = $filters | append (images.Text . (dict "font" $bold "size" 30 "color" "#0f5c7a" "x" 72 "y" 62)) }}{{ end }}
+{{ with $text }}{{ $filters = $filters | append (images.Text . (dict "font" $regular "size" 30 "color" "#56616a" "x" 72 "y" 382 "linespacing" 9)) }}{{ end }}
+{{ $left := ($base.Crop "800x630 TopLeft") | images.Filter $filters }}
+{{ $img := $base | images.Filter (images.Overlay $left 0 0) (images.Overlay $photo 836 112) }}
 {{ $slug := urlize .Title }}{{ with .File }}{{ $slug = .ContentBaseName }}{{ end }}
 {{ $name := printf "og/%s.png" (cond .IsHome "home" $slug) }}
 {{ $out := resources.Copy $name $img }}

@@ -1,5 +1,7 @@
 ---
 title: "Services"
+og_title: "Server, email and website support for small businesses"
+og_text: "Start with a free outside check of your website, domain and email."
 seo_title: "Server, email and website support for small businesses"
 description: "I run servers, email, domains and websites for small companies with no DevOps person. Monthly plans from $150, a $480 tech check, and a free outside check."
 # The three cards on the home page. Keep the prices the same as in the table below.
