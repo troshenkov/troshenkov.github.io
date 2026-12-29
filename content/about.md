@@ -1,6 +1,7 @@
 ---
 title: "About"
 og_title: "About Dmitry Troshenkov"
+og_text: "Infrastructure and backend engineer in the Bay Area."
 description: "Dmitry Troshenkov, infrastructure and backend engineer in the Bay Area. I run servers, email, domains and websites for small companies."
 ---
 
