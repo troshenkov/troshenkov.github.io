@@ -3,6 +3,8 @@ title: "All 28 checks passed, and the fix cut off the VPN it was protecting"
 date: 2026-12-17
 draft: false
 description: "nmcli device modify made NetworkManager re-apply the connection and remove the host route to my WireGuard VPN server. All unit checks stayed green."
+topic: "VPN"
+why: "A safety tool can pass every automatic check and still fail on a real connection."
 ---
 
 All 28 automated checks were green, on 7 Linux distributions. Then I ran the first test on a real connection. It failed at step 1, and what broke it was a fix I had just merged. My VPN was connected and nothing could pass through it.

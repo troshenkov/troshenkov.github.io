@@ -4,6 +4,8 @@ date: 2026-12-05
 draft: false
 lastmod: 2026-12-11
 description: "Two Docker Compose stacks on one server. How I cut a public website off from the CRM database and Redis, and tested it from inside."
+topic: "Security"
+why: "If someone breaks into your website, your customer data shouldn't be one step away."
 ---
 
 I run two things on one small server: a marketing website for a client, and a CRM I'm building for contractors. Each is its own Docker Compose project. The website has one job that touches the CRM. When someone fills in the quote form, it sends the lead to the CRM API.

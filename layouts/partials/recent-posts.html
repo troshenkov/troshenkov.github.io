@@ -1,0 +1,10 @@
+{{- /* The latest posts as cards, with a link to the full list. Used on the home page and the 404 page. */ -}}
+<section aria-labelledby="recent">
+  <div class="section-head">
+    <h2 id="recent">Recent posts</h2>
+    <a href="{{ "posts/" | relURL }}">All posts</a>
+  </div>
+  <ul class="cards posts">
+  {{ range first 4 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "post-card.html" (dict "page" . "level" 3) }}{{ end }}
+  </ul>
+</section>

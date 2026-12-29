@@ -4,6 +4,8 @@ date: 2026-12-05
 draft: false
 lastmod: 2026-12-09
 description: "A remodeling company was about to pay for Google and Meta clicks. What I checked on their quote form first, what was broken, and how I tested it."
+topic: "Lead forms"
+why: "If the quote form on your site breaks, you keep paying for ad clicks and the leads stop coming."
 ---
 
 A remodeling company in the Bay Area was getting ready to run Google and Meta ads. All the ad traffic goes to one page with a quote form. If the form stops working, the ads keep spending money and nobody sees the problem until the leads stop coming.

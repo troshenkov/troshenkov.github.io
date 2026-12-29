@@ -1,0 +1,4 @@
+{{- /* Portrait of the author. Usage: partial "portrait.html" (dict "class" "hero-photo" "size" 240 "alt" "Name"). Replace assets/images/me.jpg to change it everywhere. */ -}}
+{{- $px := mul .size 2 -}}
+{{- $img := (resources.Get "images/me.jpg").Fill (printf "%dx%d q80 webp" $px $px) -}}
+<img class="{{ .class }}" src="{{ $img.RelPermalink }}" width="{{ .size }}" height="{{ .size }}" alt="{{ .alt }}">

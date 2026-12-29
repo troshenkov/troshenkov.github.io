@@ -1,6 +1,23 @@
 ---
 title: "Services"
 description: "I run servers, email, domains and websites for small companies with no DevOps person. Monthly plans from $150, a $480 tech check, and a free outside check."
+# The three cards on the home page. Keep the prices the same as in the table below.
+plans:
+  - name: "Watch"
+    anchor: "watch"
+    lead: "Someone notices before your customers do."
+    text: "I monitor your site, server, lead form, domain and email records, and tell you when something goes wrong."
+    price: "$150 a month per system"
+  - name: "Care"
+    anchor: "care"
+    lead: "Someone notices, and fixes it."
+    text: "Everything in Watch, plus security updates, a monthly test that your backup can be restored, and repairs."
+    price: "From $800 a month, 4 hours included"
+  - name: "Ops"
+    anchor: "ops"
+    lead: "A part-time engineer who knows your setup."
+    text: "Everything in Care, plus time for bigger work, like changing providers or preparing for a security review."
+    price: "From $2,000 a month, 16 hours included"
 ---
 
 I run the servers, email, domains and websites of small companies that don't have their own DevOps or IT person. You pay monthly. I keep it working, I find out first when something breaks, and once a month you get a short report of what happened and what I did. Remote anywhere, or on-site in the Bay Area.

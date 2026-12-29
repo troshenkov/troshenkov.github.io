@@ -2,13 +2,21 @@
 <html lang="{{ site.Language.Locale }}">
 <head>{{ partial "head.html" . }}</head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="site">
   <a href="{{ "" | relURL }}" class="name">{{ site.Title }}</a>
-  <nav><a href="{{ "services/" | relURL }}">Services</a> <a href="{{ "about/" | relURL }}">About</a> <a href="{{ "index.xml" | relURL }}">RSS</a></nav>
+  <nav aria-label="Main">
+    {{- $here := .RelPermalink }}
+    {{- range slice (dict "name" "Services" "path" "services/") (dict "name" "Posts" "path" "posts/") (dict "name" "About" "path" "about/") }}
+    {{- $url := .path | relURL }}
+    <a href="{{ $url }}"{{ if eq $url $here }} aria-current="page"{{ end }}>{{ .name }}</a>
+    {{- end }}
+  </nav>
 </header>
-<main>{{ block "main" . }}{{ end }}</main>
+<main id="main">{{ block "main" . }}{{ end }}</main>
 <footer class="site">
-  <a href="{{ site.Params.github }}">GitHub</a>{{ with site.Params.linkedin }} · <a href="{{ . }}">LinkedIn</a>{{ end }} · <a href="{{ "privacy/" | relURL }}">Privacy</a>
+  <p class="contacts"><a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> <a href="{{ site.Params.github }}">GitHub</a> <a href="{{ site.Params.linkedin }}">LinkedIn</a></p>
+  <p class="small"><a href="{{ "privacy/" | relURL }}">Privacy</a> <a href="{{ "index.xml" | relURL }}">RSS</a></p>
 </footer>
 </body>
 </html>

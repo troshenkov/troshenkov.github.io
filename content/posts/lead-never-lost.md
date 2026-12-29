@@ -3,6 +3,8 @@ title: "What happens to a lead when the CRM is down"
 date: 2026-12-15
 draft: false
 description: "A quote form that can't lose a lead quietly. CRM, then team email, then a file on disk, plus a health check and a heartbeat that alert you."
+topic: "Lead forms"
+why: "When one of your systems is down, a customer's request should still reach you."
 ---
 
 A quote form on a small business website usually sends the lead to one place and shows "Thank you". If that somewhere is down, the visitor still sees "Thank you", the lead is gone, and nobody finds out until someone asks why the phone is quiet.
