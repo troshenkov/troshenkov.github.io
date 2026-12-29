@@ -9,7 +9,7 @@ topic: "Security"
 why: "If someone breaks into your website, your customer data shouldn't be one step away."
 ---
 
-I run two things on one small server: a marketing website for a client, and a CRM I'm building for contractors. Each is its own Docker Compose project. The website has one job that touches the CRM. When someone fills in the quote form, it sends the lead to the CRM API.
+I run two things on one small server: the website of a family member's remodeling company, and a CRM I'm building for contractors. Each is its own Docker Compose project. The website has one job that touches the CRM. When someone fills in the quote form, it sends the lead to the CRM API.
 
 To make that call work, the website container was added to the CRM's Docker network. It worked. It also meant that from inside the website container I could open a connection to:
 

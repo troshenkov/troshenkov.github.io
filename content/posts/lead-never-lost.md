@@ -9,7 +9,7 @@ topic: "Lead forms"
 why: "When one of your systems is down, a customer's request should still reach you."
 ---
 
-A quote form on a small business website usually sends the lead to one place and shows "Thank you". If that somewhere is down, the visitor still sees "Thank you", the lead is gone, and nobody finds out until someone asks why the phone is quiet.
+A quote form on a small business website usually sends the lead to one place and shows "Thank you". If that place is down, the visitor still sees "Thank you", the lead is gone, and nobody finds out until someone asks why the phone is quiet.
 
 I built the lead path for the site of a family member's remodeling company so that this can't happen without an alert. The site sends leads into a CRM I'm building for contractors. Below is what happens to a lead when the CRM is down, and how the owner finds out.
 

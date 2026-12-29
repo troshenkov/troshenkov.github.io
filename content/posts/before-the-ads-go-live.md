@@ -9,13 +9,13 @@ topic: "Lead forms"
 why: "If the quote form on your site breaks, you keep paying for ad clicks and the leads stop coming."
 ---
 
-A remodeling company in the Bay Area was getting ready to run Google and Meta ads. All the ad traffic goes to one page with a quote form. If the form stops working, the ads keep spending money and nobody sees the problem until the leads stop coming.
+A family member's remodeling company in the Bay Area was getting ready to run Google and Meta ads. All the ad traffic goes to one page with a quote form. If the form stops working, the ads keep spending money and nobody sees the problem until the leads stop coming.
 
 The site is a Next.js app. It runs on a small Linux server and goes out through a Cloudflare Tunnel, so the server has no open ports. Everything below is on the Cloudflare free plan and free monitoring.
 
 ## Bots and spam
 
-The form already had a hidden honeypot field, Cloudflare Turnstile, and a limit in the app of 5 submissions per minute per IP. The app takes the visitor IP from the header Cloudflare adds. Without that, every visitor would look like the tunnel.
+The form already had a hidden honeypot field, Cloudflare Turnstile, and a limit in the app on how often one IP can submit. The app takes the visitor IP from the header Cloudflare adds. Without that, every visitor would look like the tunnel.
 
 I wanted one more limit at Cloudflare, so bots are stopped before they reach the server. It blocks an IP for 10 seconds when it sends more than 10 POST requests to `/api/*` within 10 seconds. On the free plan you can't choose a longer window.
 
