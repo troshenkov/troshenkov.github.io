@@ -3,6 +3,8 @@ title: "The SSH key my CI uses to deploy could do anything on the server. Now it
 date: 2027-01-12
 draft: true
 description: "A stolen CI deploy key was as good as root on my Docker host. An SSH forced command in authorized_keys now limits it to commits merged to main."
+topic: "Security"
+why: "One leaked password or key shouldn't give a stranger your whole server."
 ---
 
 If someone had copied the SSH key my GitHub Actions uses to deploy a website, they would have had the whole server. The key opened a shell as a user that runs Docker, and on a normal Docker install that is as good as root.
